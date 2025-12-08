@@ -26,7 +26,7 @@ enum WeatherServiceError: Error, LocalizedError {
 }
 
 final class WeatherService {
-    private let apiKey: String = "YOUR_API_KEY_HERE" // ← put your key
+    private let apiKey: String = "3f78e046f321493eaef212903250812"
 
     /// Fetch current weather by city name
     func fetchWeather(for city: String) async throws -> WeatherData {
@@ -38,9 +38,9 @@ final class WeatherService {
 
         var comps = URLComponents(string: "https://api.openweathermap.org/data/2.5/weather")
         comps?.queryItems = [
-            URLQueryItem(name: "q", value: trimmed),         // ← String
-            URLQueryItem(name: "appid", value: apiKey),      // ← String
-            URLQueryItem(name: "units", value: "metric")     // ← String
+            URLQueryItem(name: "q", value: trimmed),
+            URLQueryItem(name: "appid", value: apiKey),
+            URLQueryItem(name: "units", value: "metric")
         ]
 
         guard let url = comps?.url else { throw WeatherServiceError.invalidURL }
