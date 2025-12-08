@@ -8,10 +8,10 @@
 import SwiftUI
 
 @main
-struct WeatherApp2Supritha_Watch_AppApp: App {
+struct WeatherApp2WatchApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            WatchContentView(viewModel: WeatherViewModel())
         }
     }
 }

@@ -7,18 +7,37 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct WatchContentView: View {
+    @StateObject var viewModel: WeatherViewModel
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(alignment: .leading, spacing: 8) {
+            if let w = viewModel.weather {
+                Text(w.city)
+                    .font(.headline)
+                    .lineLimit(1)
+
+                HStack {
+                    Text("Now")
+                    Spacer()
+                    Text(String(format: "%.0f℃", w.currentC))
+                        .font(.title3)
+                        .bold()
+                }
+            } else {
+                VStack(spacing: 6) {
+                    Image(systemName: "applewatch")
+                    Text("Open the iPhone app\nto sync weather")
+                        .font(.footnote)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    WatchContentView(viewModel: WeatherViewModel())
 }

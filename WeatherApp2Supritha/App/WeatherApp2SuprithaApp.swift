@@ -11,7 +11,7 @@ import SwiftUI
 struct WeatherApp2SuprithaApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(viewModel: WeatherViewModel())
         }
     }
 }
