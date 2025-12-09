@@ -41,6 +41,8 @@ final class WeatherViewModel: ObservableObject {
             weather = result
             #if os(iOS)
             sessionManager.pushToWatch(result) // keep watch in sync
+            // for debugging
+            print("iOS pushed to watch: \(result.city) \(result.currentC)°C")
             #endif
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
